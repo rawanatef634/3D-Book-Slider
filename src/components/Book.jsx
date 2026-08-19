@@ -294,6 +294,20 @@ export const Book = ({ ...props }) => {
     };
   }, [page]);
 
+  useEffect(() => {
+    if (delayedPage !== page) {
+      return;
+    }
+
+    if (page === 1) {
+      window.heronsignal.event("book_opened");
+    } else if (page === pages.length) {
+      window.heronsignal.event("book_completed");
+    } else if (page > 1) {
+      window.heronsignal.event("book_page_viewed", { page });
+    }
+  }, [delayedPage, page]);
+
   return (
     <group {...props} rotation-y={-Math.PI / 2}>
       {[...pages].map((pageData, index) => (
